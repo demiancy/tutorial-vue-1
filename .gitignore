@@ -1,6 +1,7 @@
 #Dev
 *.code-workspace
 app/.bash_history
+TODO
 
 # Front
 app/.idea

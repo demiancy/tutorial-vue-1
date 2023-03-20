@@ -12,14 +12,27 @@
         class="absolute bg-weather-secondary text-white w-full shadow-md py-2 px-1 top-[66px]"
         v-if="maptilerSearchResults"
       >
-        <li
-          v-for="searchResult in maptilerSearchResults"
-          :key="searchResult.id"
-          class="py-2 cursor-pointer"
-          @click="previewCity(searchResult)"
+        <p 
+          class="py-2" 
+          v-if="searchError"
         >
-          {{ searchResult.place_name_en }}
-        </li>
+          Sorry, something went wrong, please try again.
+        </p>
+        <p
+          class="py-2"
+          v-if="!searchError && maptilerSearchResults.length === 0"
+        >
+          No results match your query, try a different term.
+        </p>
+        <template v-else>
+          <li
+            v-for="searchResult in maptilerSearchResults"
+            :key="searchResult.id"
+            class="py-2 cursor-pointer"
+          >
+            {{ searchResult.place_name_en }}
+          </li>
+        </template>
       </ul>
     </div>
   </main>
@@ -32,6 +45,7 @@
   const searchQuery           = ref("");
   const queryTimeout          = ref(null);
   const maptilerSearchResults = ref(null);
+  const searchError           = ref(null);
 
   const getSearchResults = () => {
     clearTimeout(queryTimeout.value);
@@ -41,11 +55,15 @@
       const maptilerAPIUrl = import.meta.env.VITE_WEATHER_APP_MAPTILER_URL;
 
       if (searchQuery.value !== "") {
-        const result = await axios.get(
-          `${maptilerAPIUrl}/geocoding/${searchQuery.value}.json?key=${maptilerAPIKey}&types=place&limit=5&language=en`
-        );
+        try {
+          const result = await axios.get(
+            `${maptilerAPIUrl}/geocoding/${searchQuery.value}.json?key=${maptilerAPIKey}&types=place&limit=5&language=en`
+          );
+          maptilerSearchResults.value = result.data.features;
+        } catch {
+          searchError.value = true;
+        }
 
-        maptilerSearchResults.value = result.data.features;
         return;
       }
       maptilerSearchResults.value = null;
