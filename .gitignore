@@ -27,3 +27,4 @@ app/coverage
 app/*.local
 app/cypress/videos/
 app/cypress/screenshots/
+app/.env

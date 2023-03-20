@@ -4,18 +4,21 @@ https://www.youtube.com/watch?v=gUsBaB5ViAo&list=PL4cUxeGkcC9hfoy8vFQ5tbXO3vY0xh
 
 ## Description
 
-This app allows you to track the weather in different cities around the world
+This app allows you to track the weather in different places around the world
 
 ## Notes and differences with respect to the tutorial
 * I used Docker.
+* I used MapTiler instead of Mapbox.
+* I used DontEnv.
 
 ## Built with
-- Docker 23.0
-- Node 18.15
-- Vue 3.2
+- Docker v23.0
+- Node v18.15
+- Vue v3.2
 - Vite v4.1
-- Tailwindcss 3.2
-- Font awesome icons 6.3
+- Tailwindcss v3.2
+- Font awesome icons v6.3
+- MapTiler Api
 
 ## Run With Docker
 
@@ -27,6 +30,8 @@ This app allows you to track the weather in different cities around the world
 
     docker-compose run app npm install
 
-3. Run docker container, with the next command you start the app in the port **3000** (http://localhost:3000)
+3. Create and setting .env file, for this you can use env.example 
+
+4. Run docker container, with the next command you start the app in the port **3000** (http://localhost:3000)
 
     docker-compose up
