@@ -19,6 +19,7 @@ This app allows you to track the weather in different places around the world
 - Tailwindcss v3.2
 - Font awesome icons v6.3
 - MapTiler Api
+- Openweathermap Api
 
 ## Run With Docker
 
