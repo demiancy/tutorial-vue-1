@@ -10,6 +10,8 @@ This app allows you to track the weather in different places around the world
 * I used Docker.
 * I used MapTiler instead of Mapbox.
 * I used DontEnv.
+* I use the free Openweathermap service, that's why 2 calls are used instead of one and the view was modified based on this change
+* I separated the view in more components
 
 ## Built with
 - Docker v23.0
