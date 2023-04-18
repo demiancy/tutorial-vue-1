@@ -1,9 +1,12 @@
 <template>
   <div>
     <Suspense>
-      <AsyncCityView />
+      <template #default>
+        <AsyncCityView />
+      </template>
+
       <template #fallback>
-        <p>Loading...</p>
+        <CityViewSkeleton />
       </template>
     </Suspense>
   </div>
@@ -11,4 +14,5 @@
 
 <script setup>
   import AsyncCityView from '../components/AsyncCityView.vue'
+  import CityViewSkeleton from "../components/CityViewSkeleton.vue"
 </script>

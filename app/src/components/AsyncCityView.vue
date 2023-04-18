@@ -77,6 +77,9 @@
         forecast[date].push(item)
       })
 
+      // Flicker Delay
+      await new Promise((res) => setTimeout(res, 1000))
+
       return forecast
     } catch (err) {
       console.log(err);
