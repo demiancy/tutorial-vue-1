@@ -78,7 +78,3 @@
   
   const weatherData = await getWeatherData()
 </script>
-
-<style lang="scss" scoped>
-
-</style>
