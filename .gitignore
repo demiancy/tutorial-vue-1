@@ -28,4 +28,8 @@ app/coverage
 app/*.local
 app/cypress/videos/
 app/cypress/screenshots/
+
+# Env files with real keys — never commit them (only the example is allowed)
 app/.env
+app/.env.*
+!app/.env.example
