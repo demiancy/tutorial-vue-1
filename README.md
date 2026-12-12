@@ -23,6 +23,12 @@ This app allows you to track the weather in different places around the world
 - MapTiler Api
 - Openweathermap Api
 
+## API Keys
+
+This app consumes two third-party APIs (**MapTiler** for geocoding and **OpenWeatherMap**
+for weather data). No real keys are stored in this repository: you must provide your own
+through an `app/.env` file (see `app/.env.example` for the expected variables).
+
 ## Run With Docker
 
 1. You have to download the repository 
